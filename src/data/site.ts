@@ -60,7 +60,7 @@ export const cv = {
 
 export const about: readonly string[] = [
   'I am an MSc student in Advanced Combinatorics at the Moscow Institute of Physics and Technology (MIPT) and a teaching assistant at Innopolis University, where I completed an MSc in Security and Network Engineering.',
-  'My research focuses on explainable machine learning for network intrusion detection, automated incident response, and statistical methods for graph learning. My current thesis studies Bayesian community detection in networks.',
+  'My research focuses on explainable machine learning for network intrusion detection, automated incident response, and statistical methods for graph learning.',
 ];
 
 /* ------------------------------------------------------------------ links */
