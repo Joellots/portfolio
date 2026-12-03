@@ -12,12 +12,12 @@ import { url } from '../lib/url';
   <div class="shell document-page">
     <header class="document-intro">
       <h1>Curriculum Vitae</h1>
-      <p>{person.fullName}</p>
+      <p class="cv__name">{person.fullName}</p>
       <div class="link-row">
         <a href={url(cv.pdf)} download>Download CV (PDF)</a>
         <a href={url(cv.pdf)}>View PDF</a>
       </div>
-      <p class="cv__date">Updated <time datetime={cv.updated}>{cv.updatedLabel}</time></p>
+      <p class="entry-meta">Updated <time datetime={cv.updated}>{cv.updatedLabel}</time></p>
     </header>
 
     <section class="cv__education" aria-labelledby="education-title">
@@ -26,7 +26,7 @@ import { url } from '../lib/url';
         {
           education.map((study) => (
             <li>
-              <p class="cv__period">{study.period}</p>
+              <p class="entry-meta cv__period">{study.period}</p>
               <div>
                 <h3>{study.degree}</h3>
                 <p>{study.org}</p>
@@ -40,9 +40,10 @@ import { url } from '../lib/url';
 </BaseLayout>
 
 <style>
-  .cv__date {
-    margin-block-start: var(--s-3);
-    font-size: var(--t-small);
+  .cv__name {
+    font-family: var(--font-serif);
+    font-size: var(--t-h3);
+    font-style: italic;
     color: var(--c-ink-muted);
   }
 
@@ -52,7 +53,6 @@ import { url } from '../lib/url';
 
   .cv__education h2 {
     margin-block-end: var(--s-3);
-    font-family: var(--font-serif);
   }
 
   .cv__education li {
@@ -68,10 +68,6 @@ import { url } from '../lib/url';
 
   .cv__education p {
     color: var(--c-ink-muted);
-  }
-
-  .cv__education .cv__period {
-    font-size: var(--t-small);
   }
 
   @media (min-width: 42rem) {

@@ -2,7 +2,6 @@
 import { person } from '../data/site';
 import { url, absoluteUrl } from '../lib/url';
 import sansFont from '../assets/fonts/geist-latin-wght-normal.woff2?url';
-import monoFont from '../assets/fonts/geist-mono-latin-wght-normal.woff2?url';
 import serifFont from '../assets/fonts/newsreader-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 
@@ -39,10 +38,9 @@ const fullTitle = title;
 <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
 <meta name="theme-color" content="#fcfbfa" />
 
-<!-- Critical faces: every above-the-fold string uses one of these three. -->
+<!-- Preload the regular faces used for headings and navigation. -->
 <link rel="preload" as="font" type="font/woff2" href={sansFont} crossorigin="anonymous" />
 <link rel="preload" as="font" type="font/woff2" href={serifFont} crossorigin="anonymous" />
-<link rel="preload" as="font" type="font/woff2" href={monoFont} crossorigin="anonymous" />
 
 <!-- Open Graph -->
 <meta property="og:type" content={ogType} />

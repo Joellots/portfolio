@@ -51,17 +51,18 @@ const jsonLd = {
     <section id="about" class="intro" aria-labelledby="intro-title">
       <div class="intro__heading">
         <h1 id="intro-title">{person.fullName}</h1>
-        <p>{person.title}</p>
+        <p class="intro__role">{person.title}</p>
       </div>
-      <Image
-        class="intro__portrait"
-        src={portrait}
-        alt={`Portrait of ${person.fullName}`}
-        widths={[128, 256, 400]}
-        sizes="(min-width: 40rem) 11rem, 6rem"
-        loading="eager"
-        fetchpriority="high"
-      />
+      <figure class="intro__portrait">
+        <Image
+          src={portrait}
+          alt={`Portrait of ${person.fullName}`}
+          widths={[128, 256, 440]}
+          sizes="(min-width: 64rem) 13rem, (min-width: 40rem) 20vw, 6rem"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
       <div id="interests" class="intro__bio">
         {about.map((paragraph) => <p>{paragraph}</p>)}
       </div>
@@ -86,8 +87,8 @@ const jsonLd = {
               <h3>
                 <a href={url(`/papers/#${paper.id}`)}>{paper.title}</a>
               </h3>
-              <p class="meta">
-                {paper.citation} · {paper.status}
+              <p class="entry-meta">
+                <strong>{paper.citation}</strong> · {paper.status}
               </p>
             </li>
           ))
@@ -105,11 +106,11 @@ const jsonLd = {
           projects.map(({ data: project }) => (
             <li>
               <h3>{project.title}</h3>
-              <p class="meta">{project.period}</p>
+              <p class="entry-meta">{project.period}</p>
               <p class="entry__summary">{project.purpose}</p>
               <p class="entry__summary">{project.contribution}</p>
               {project.outcome && <p class="entry__summary">{project.outcome}</p>}
-              {project.note && <p class="meta">{project.note}</p>}
+              {project.note && <p class="entry-meta">{project.note}</p>}
               {project.repo && (
                 <p class="entry__link">
                   <a
@@ -134,7 +135,7 @@ const jsonLd = {
           experience.map((role) => (
             <li>
               <h3>{role.title}</h3>
-              <p class="meta">
+              <p class="entry-meta">
                 {role.org} · {role.period}
               </p>
               <p class="entry__summary">{role.summary}</p>
@@ -191,19 +192,24 @@ const jsonLd = {
   }
 
   .intro h1 {
-    font-family: var(--font-serif);
-    font-size: clamp(2rem, 1.55rem + 2vw, 3.5rem);
     text-wrap: initial;
   }
 
-  .intro__heading p {
+  .intro__role {
     margin-block-start: var(--s-2);
+    font-family: var(--font-serif);
+    font-size: var(--t-h3);
+    font-style: italic;
+    line-height: var(--lh-snug);
     color: var(--c-ink-muted);
   }
 
   .intro__bio {
     grid-area: bio;
-    max-inline-size: 41rem;
+    max-inline-size: 39rem;
+    font-family: var(--font-serif);
+    font-size: var(--t-body);
+    line-height: var(--lh-normal);
   }
 
   .intro__bio p + p {
@@ -212,15 +218,39 @@ const jsonLd = {
 
   .intro__links {
     grid-area: links;
+    font-size: var(--t-small);
   }
 
   .intro__portrait {
+    --frame-offset: 0.45rem;
     grid-area: portrait;
+    position: relative;
+    isolation: isolate;
     inline-size: 6rem;
+    margin-inline-end: var(--frame-offset);
+    margin-block-end: var(--frame-offset);
+  }
+
+  .intro__portrait img {
+    inline-size: 100%;
     block-size: auto;
     aspect-ratio: 4 / 5;
-    border-radius: var(--radius);
     object-fit: cover;
+    background: var(--c-raised);
+  }
+
+  .intro__portrait img,
+  .intro__portrait::before {
+    border-radius: 61% 39% 47% 53% / 38% 54% 46% 62%;
+  }
+
+  .intro__portrait::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--c-accent) 60%, var(--c-bg));
+    transform: translate(var(--frame-offset), var(--frame-offset));
   }
 
   @media (min-width: 40rem) {
@@ -230,7 +260,8 @@ const jsonLd = {
     }
 
     .intro__portrait {
-      inline-size: 11rem;
+      --frame-offset: 0.85rem;
+      inline-size: clamp(8rem, 20vw, 13rem);
       align-self: start;
     }
   }
@@ -242,7 +273,6 @@ const jsonLd = {
 
   .section h2 {
     margin-block-end: var(--s-4);
-    font-family: var(--font-serif);
   }
 
   .entries {
@@ -251,14 +281,11 @@ const jsonLd = {
   }
 
   .entries h3 {
-    max-inline-size: 65ch;
-    text-wrap: pretty;
+    max-inline-size: 62ch;
   }
 
-  .meta {
+  .entries .entry-meta {
     margin-block-start: var(--s-1);
-    color: var(--c-ink-muted);
-    font-size: var(--t-small);
   }
 
   .entry__summary {

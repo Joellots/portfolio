@@ -29,7 +29,7 @@
     U+A720-A7FF;
 }
 
-/* Newsreader — prose. Optical sizing is handled by the variable axis. */
+/* Newsreader — headings and prose, with a separate italic face. */
 @font-face {
   font-family: 'Newsreader';
   font-style: normal;

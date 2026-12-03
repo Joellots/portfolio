@@ -93,7 +93,8 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 500;
+  font-family: var(--font-serif);
+  font-weight: 530;
   line-height: var(--lh-snug);
   letter-spacing: var(--ls-heading);
   text-wrap: balance;
@@ -101,14 +102,18 @@ h4 {
 
 h1 {
   font-size: var(--t-h1);
+  font-weight: 480;
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-display);
 }
 h2 {
   font-size: var(--t-h2);
 }
-h3 {
+h3,
+.entry-title {
   font-size: var(--t-h3);
+  font-weight: 560;
+  text-wrap: pretty;
 }
 
 p {
@@ -220,7 +225,23 @@ samp {
 .link-row a,
 .text-link {
   color: var(--c-accent);
+  font-weight: 520;
+  text-decoration-color: color-mix(in srgb, currentColor 58%, transparent);
+}
+
+.link-row a:hover,
+.text-link:hover {
   text-decoration-color: currentColor;
+}
+
+.entry-meta {
+  color: var(--c-ink-muted);
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-meta strong {
+  font-weight: 560;
 }
 
 .document-page {
@@ -229,12 +250,7 @@ samp {
 
 .document-intro {
   padding-block-end: var(--s-5);
-  border-block-end: var(--hairline) solid var(--c-rule);
-}
-
-.document-intro h1 {
-  font-family: var(--font-serif);
-  font-size: clamp(2.25rem, 1.55rem + 2vw, 3.5rem);
+  border-block-end: var(--hairline) solid var(--c-rule-strong);
 }
 
 .document-intro p,

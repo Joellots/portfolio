@@ -59,7 +59,7 @@ Other files:
 
 - **CV and papers** — `public/documents/`. Replace the CV PDF there and update
   its revision date in `src/data/site.ts` when needed.
-- **Portrait** — `src/assets/images/joel-portrait.jpg`.
+- **Portrait** — `src/assets/images/joel-portrait.jpg`. The original organic frame is styled in `src/pages/index.astro`.
 - **Social card** — `public/og/joel-okore-og.jpg`. The design lives in
   [`scripts/og/template.html`](scripts/og/template.html) and is rendered by
   headless Chrome, so it uses the site's own typeface, palette and portrait
@@ -168,11 +168,10 @@ whatever the operating system prefers; dark applies only under
 near-black. Every text colour is annotated with its measured contrast ratio;
 all pass WCAG AA.
 
-**Type.** Geist for interface and headings, Newsreader for long-form reading,
-Geist Mono for dates and small labels. Geist and Geist Mono are a designed
-pair. All three are variable, so one file covers every weight. Latin subsets
-are self-hosted in `src/assets/fonts/`, vendored from the Fontsource packages
-in `devDependencies`, and all three are preloaded.
+**Type.** Newsreader for headings and the biography, with a separate italic
+face, and Geist for navigation, citations, and body text. Latin subsets are
+self-hosted in `src/assets/fonts/`, vendored from the Fontsource packages in
+`devDependencies`. The regular Newsreader and Geist faces are preloaded.
 
 **Links.** Internal hrefs go through `url()` in
 [`src/lib/url.ts`](src/lib/url.ts), which applies the base path and normalises

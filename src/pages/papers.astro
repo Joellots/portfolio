@@ -44,10 +44,12 @@ const jsonLd = {
         publications.map((paper) => (
           <li>
             <article id={paper.id} class="paper" aria-labelledby={`${paper.id}-title`}>
-              <h2 id={`${paper.id}-title`}>{paper.title}</h2>
-              <p class="paper__meta">{paper.authors}</p>
-              <p class="paper__meta">
-                {paper.citation} · {paper.status}
+              <h2 id={`${paper.id}-title`} class="entry-title">
+                {paper.title}
+              </h2>
+              <p class="entry-meta">{paper.authors}</p>
+              <p class="entry-meta">
+                <strong>{paper.citation}</strong> · {paper.status}
               </p>
               <p class="paper__summary">{paper.summary}</p>
               <div class="link-row paper__links">
@@ -66,24 +68,17 @@ const jsonLd = {
 
 <style>
   .paper {
-    padding-block: var(--s-5);
+    padding-block: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
     border-block-end: var(--hairline) solid var(--c-rule);
   }
 
   .paper h2 {
-    max-inline-size: 64ch;
+    max-inline-size: 55ch;
     margin-block-end: var(--s-2);
-    font-size: var(--t-h3);
-    text-wrap: pretty;
-  }
-
-  .paper__meta {
-    font-size: var(--t-small);
-    color: var(--c-ink-muted);
   }
 
   .paper__summary {
-    max-inline-size: 43rem;
+    max-inline-size: 40rem;
     margin-block-start: var(--s-3);
   }
 
