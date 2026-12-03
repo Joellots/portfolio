@@ -6,20 +6,15 @@
  * ======================================================================== */
 
 export interface Link {
+  readonly id: 'email' | 'github' | 'linkedin' | 'orcid' | 'scholar' | 'telegram';
   readonly label: string;
   readonly href: string;
-  /** Icon key resolved by src/components/IconLink.astro. */
-  readonly icon: 'telegram' | 'email' | 'github' | 'linkedin' | 'scholar';
 }
 
 export interface Role {
   readonly org: string;
   readonly title: string;
   readonly period: string;
-  /**
-   * One concise line in the technical register of the CV, short enough to sit
-   * beside the timeline spine without wrapping into a wall of text.
-   */
   readonly summary: string;
 }
 
@@ -42,8 +37,6 @@ export interface Publication {
 
 export interface SkillGroup {
   readonly name: string;
-  /** Glyph key resolved by src/components/SkillIcon.astro. */
-  readonly icon: 'code' | 'model' | 'shield' | 'stack';
   readonly items: readonly string[];
 }
 
@@ -56,7 +49,7 @@ export const person = {
   title: 'Security Engineer & Researcher',
   email: 'okorejoel2017@gmail.com',
   metaDescription:
-    'Joel Okore builds and studies security systems that use machine learning, with a focus on network traffic, explainability and the graph theory behind both.',
+    'Joel Okore researches machine learning for cybersecurity, explainable intrusion detection, and statistical methods for graphs.',
 } as const;
 
 export const cv = {
@@ -65,24 +58,24 @@ export const cv = {
   updatedLabel: 'November 2026',
 } as const;
 
-/** Supplied short biography. Used verbatim. */
 export const about: readonly string[] = [
-  'I am Joel Okore, a cybersecurity and machine learning researcher with a growing interest in graph-based learning, combinatorics, and trustworthy AI. My work focuses on building intelligent security systems that are practical and useful in real-world environments, particularly for detecting and responding to emerging security threats.',
-  'I hold an MSc in Security and Network Engineering from Innopolis University and am currently pursuing an MSc in Advanced Combinatorics at the Moscow Institute of Physics and Technology (MIPT), with a focus on strengthening the mathematical foundations that support my work. Beyond research, I enjoy teaching and mentoring students, particularly in computer networks, cybersecurity, and distributed systems.',
+  'I am an MSc student in Advanced Combinatorics at the Moscow Institute of Physics and Technology (MIPT) and a teaching assistant at Innopolis University, where I completed an MSc in Security and Network Engineering.',
+  'My research focuses on explainable machine learning for network intrusion detection, automated incident response, and statistical methods for graph learning. My current thesis studies Bayesian community detection in networks.',
 ];
 
 /* ------------------------------------------------------------------ links */
 
 export const links: readonly Link[] = [
-  { label: 'Telegram', href: 'https://t.me/JoelOkore', icon: 'telegram' },
-  { label: 'Email', href: `mailto:${person.email}`, icon: 'email' },
-  { label: 'GitHub', href: 'https://github.com/Joellots', icon: 'github' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/joel-okore/', icon: 'linkedin' },
   {
+    id: 'scholar',
     label: 'Google Scholar',
     href: 'https://scholar.google.com/citations?user=t1JDwE8AAAAJ&hl=en',
-    icon: 'scholar',
   },
+  { id: 'orcid', label: 'ORCID', href: 'https://orcid.org/0009-0003-9896-6902' },
+  { id: 'github', label: 'GitHub', href: 'https://github.com/Joellots' },
+  { id: 'email', label: 'Email', href: `mailto:${person.email}` },
+  { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/joel-okore/' },
+  { id: 'telegram', label: 'Telegram', href: 'https://t.me/JoelOkore' },
 ];
 
 /* -------------------------------------------------------------- interests */
@@ -105,25 +98,31 @@ export const interests: readonly string[] = [
 
 export const experience: readonly Role[] = [
   {
-    org: 'Laboratory of Information Security, Innopolis University',
-    title: 'Junior Researcher & Teaching Assistant',
+    org: 'Innopolis University',
+    title: 'Teaching Assistant',
     period: 'Jan 2026 – Present',
     summary:
-      'Practical and laboratory sessions across cybersecurity, network engineering and digital forensics, and student mentoring.',
+      'Lead practical and laboratory sessions in cybersecurity, network engineering, and digital forensics.',
+  },
+  {
+    org: 'Afrimoll',
+    title: 'Application Security and DevSecOps Contributor',
+    period: 'Mar – Jun 2026',
+    summary:
+      'Integrated application and container security checks into the deployment pipeline and reviewed findings for remediation.',
   },
   {
     org: 'Innopolis University',
     title: 'DevOps Engineer Intern',
     period: 'May – Sep 2025',
     summary:
-      'GitOps CI/CD for Kubernetes with ArgoCD and Kustomize, plus SAST, DAST and Prometheus/Grafana observability.',
+      'Developed GitOps workflows for Kubernetes with Argo CD and Kustomize and added monitoring with Prometheus and Grafana.',
   },
   {
     org: 'CFSS Cyber Forensic Security Solutions',
     title: 'Penetration Tester Intern',
-    period: 'Feb – May 2024',
-    summary:
-      'Web and API security testing with Burp Suite and ZAP, Linux privilege escalation, and remediation reporting.',
+    period: 'Mar – May 2024',
+    summary: 'Assessed web and API security and documented findings and remediation guidance.',
   },
   {
     org: 'Laboratory of the Faculty of Control and Automation, KNRTU',
@@ -142,7 +141,7 @@ export const publications: readonly Publication[] = [
     title:
       'Explainable Machine Learning for Effective Malware Detection in Encrypted Network Traffic',
     authors: 'Joel C. Okore, Isaac Womoakor, Igor V. Kotenko',
-    citation: 'IEEE USBEREIT 2026',
+    citation: 'IEEE USBEREIT, 2026',
     status: 'Published',
     pdf: '/documents/papers/explainable-ml-encrypted-traffic.pdf',
     doi: 'https://doi.org/10.1109/USBEREIT70063.2026.11580625',
@@ -153,7 +152,7 @@ export const publications: readonly Publication[] = [
     id: 'automated-memory-forensics',
     title: 'Automated Memory Forensics for Malware Detection and Incident Response',
     authors: 'Joel C. Okore, Andrei Petrovski, Igor V. Kotenko',
-    citation: 'IEEE SIBIRCON 2026',
+    citation: 'IEEE SIBIRCON, 2026',
     status: 'Accepted and presented',
     pdf: '/documents/papers/automated-memory-forensics.pdf',
     summary:
@@ -180,17 +179,14 @@ export const publications: readonly Publication[] = [
 export const skills: readonly SkillGroup[] = [
   {
     name: 'Programming languages',
-    icon: 'code',
     items: ['Python', 'Bash', 'C / C++', 'JavaScript', 'SQL'],
   },
   {
     name: 'Machine learning & data science',
-    icon: 'model',
     items: ['PyTorch', 'Scikit-learn', 'Pandas', 'NumPy', 'Matplotlib', 'SHAP', 'LIME'],
   },
   {
     name: 'Cybersecurity & systems',
-    icon: 'shield',
     items: [
       'Network security',
       'Malware analysis',
@@ -202,7 +198,6 @@ export const skills: readonly SkillGroup[] = [
   },
   {
     name: 'Infrastructure & observability',
-    icon: 'stack',
     items: ['Docker', 'Kubernetes', 'Kafka', 'Git', 'CI/CD', 'Prometheus', 'Grafana', 'ELK Stack'],
   },
 ];

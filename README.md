@@ -31,52 +31,35 @@ npm run dev          # http://localhost:4321/
 
 ## Page structure
 
-A single page, `src/pages/index.astro`, with anchor navigation:
+- `/` introduces the research and lists papers, projects, experience, and contact details.
+- `/papers/` lists authors, venues, publication statuses, and individual PDF links.
+- `/cv/` lists education and links to the CV PDF.
 
-`#about` · `#interests` · `#skills` · `#projects` · `#experience` ·
-`#publications` · `#contact`
-
-Three interactive pieces, each degrading cleanly without JavaScript:
-
-- **`Accordion.astro`** wraps native `<details>`/`<summary>`, so disclosures
-  (project internals, paper findings, skill groups) are keyboard operable and
-  announced correctly with no script at all.
-- **`ExperienceTabs.astro`** puts education and roles behind an Academic /
-  Professional tab switch, laid out as a centre-spine timeline with entries
-  alternating sides. It follows the ARIA tabs pattern (roving tabindex,
-  arrow/Home/End keys). Without JavaScript both panels simply render in
-  sequence.
-- **`ProjectSlider.astro`** is a CSS scroll-snap track, so it swipes and
-  scrolls natively; the arrows, position counter and dots are hidden until the
-  script attaches them.
-
-Skills render as two independent stacks rather than a two-column grid over one
-list, so opening a disclosure grows only its own column.
+The homepage supports the anchors `#about`, `#interests`, `#publications`,
+`#projects`, `#experience`, `#skills`, and `#contact`. Technical skills use a
+native disclosure that works with the keyboard.
 
 ## Where to edit your information
 
-Nearly everything lives in **[`src/data/site.ts`](src/data/site.ts)**:
+The profile is maintained in **[`src/data/site.ts`](src/data/site.ts)**:
 
-| What                                             | Export         |
-| ------------------------------------------------ | -------------- |
-| Name, title, email, CV path, meta description    | `person`       |
-| Hero paragraph                                   | `heroIntro`    |
-| About paragraphs                                 | `about`        |
-| Telegram, Email, GitHub, LinkedIn, Scholar       | `links`        |
-| Research interests                               | `interests`    |
-| Roles                                            | `experience`   |
-| Papers, DOI, plain-English summary, detail panel | `publications` |
-| Degrees                                          | `education`    |
-| Anchor navigation                                | `sections`     |
+| What                                       | Export         |
+| ------------------------------------------ | -------------- |
+| Name, title, email, and meta description   | `person`       |
+| CV path and revision date                  | `cv`           |
+| Biography                                  | `about`        |
+| Contact and profile links                  | `links`        |
+| Research interests used in structured data | `interests`    |
+| Roles                                      | `experience`   |
+| Paper citations, statuses, PDFs, and DOIs  | `publications` |
+| Degrees                                    | `education`    |
+| Header navigation                          | `navigation`   |
 
 Other files:
 
-- **Portraits** — `src/assets/images/joel-portrait.jpg` (4:5, hero) and
-  `joel-portrait-contact.jpg` (1:1, Contact). Both are masked into an organic
-  shape by `src/components/Portrait.astro`, which also draws the offset accent
-  shape behind them; pass `variant="a"` or `"b"` to pick a shape. Sizing lives
-  in `src/pages/index.astro` and must use `:global()`, because a component's
-  scoped styles do not reach markup emitted by a child component.
+- **CV and papers** — `public/documents/`. Replace the CV PDF there and update
+  its revision date in `src/data/site.ts` when needed.
+- **Portrait** — `src/assets/images/joel-portrait.jpg`.
 - **Social card** — `public/og/joel-okore-og.jpg`. The design lives in
   [`scripts/og/template.html`](scripts/og/template.html) and is rendered by
   headless Chrome, so it uses the site's own typeface, palette and portrait
@@ -198,26 +181,10 @@ trailing slashes so they match the sitemap.
 **Motion.** Only two transitions exist: link colour and the accordion chevron.
 `prefers-reduced-motion: reduce` disables both, along with smooth scrolling.
 
-**No layout shift.** Three separate causes were found and fixed by measuring
-the live site, all invisible locally because everything loads instantly there:
-
-1. The tab panels and slider controls were painted in a pre-hydration state and
-   rearranged by script. They now paint their final state, with `<noscript>`
-   restoring the no-JS fallback.
-2. The hero portrait wrapper used `max-inline-size` with `margin-inline: auto`.
-   Auto inline margins stop a grid item stretching, so the wrapper sized to
-   fit-content of an image that had no intrinsic size yet — zero until it
-   loaded, then 300px. It now takes a definite `inline-size`.
-3. `font-display: swap` rewrapped every line when the web fonts arrived. The
-   `Geist Fallback` and `Newsreader Fallback` faces in
-   [`src/styles/fonts.css`](src/styles/fonts.css) carry `size-adjust` and
-   vertical overrides computed from the shipped woff2 files, so the fallback
-   occupies identical space and the swap does not move anything.
-
-Together these took CLS from 0.262 to 0.001 and performance from 86 to 100
-under real (`--throttling-method=devtools`) throttling. Simulated throttling
-reports 0 either way, so verify with devtools throttling or against the live
-site.
+**Layout stability.** Astro emits intrinsic portrait dimensions. The
+`Geist Fallback` and `Newsreader Fallback` faces in
+[`src/styles/fonts.css`](src/styles/fonts.css) use metrics from the shipped
+fonts to reduce layout shift while the web fonts load.
 
 **Accuracy.** Figures on the page trace to the thesis or the published paper.
 Where a project has no recorded metrics, it says so instead of estimating.

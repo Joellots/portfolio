@@ -12,10 +12,10 @@ import { url } from '../lib/url';
   <div class="shell document-page">
     <header class="document-intro">
       <h1>Curriculum Vitae</h1>
-      <p class="prose">{person.fullName} · {person.title}</p>
-      <div class="action-row">
-        <a class="action action--primary" href={url(cv.pdf)} download>Download CV (PDF)</a>
-        <a class="action action--secondary" href={url(cv.pdf)}>View PDF</a>
+      <p>{person.fullName}</p>
+      <div class="link-row">
+        <a href={url(cv.pdf)} download>Download CV (PDF)</a>
+        <a href={url(cv.pdf)}>View PDF</a>
       </div>
       <p class="cv__date">Updated <time datetime={cv.updated}>{cv.updatedLabel}</time></p>
     </header>
@@ -52,6 +52,7 @@ import { url } from '../lib/url';
 
   .cv__education h2 {
     margin-block-end: var(--s-3);
+    font-family: var(--font-serif);
   }
 
   .cv__education li {

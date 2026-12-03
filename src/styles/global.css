@@ -210,67 +210,36 @@ samp {
   font-weight: 600;
 }
 
-.action-row {
+.link-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--s-3);
+  gap: var(--s-2) var(--s-4);
 }
 
-.action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-block-size: 2.75rem;
-  padding: var(--s-2) var(--s-4);
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  font-size: var(--t-small);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.action--primary {
-  background: var(--c-accent);
-  color: var(--c-accent-ink);
-}
-
-.action--primary:hover {
-  background: color-mix(in srgb, var(--c-accent) 88%, var(--c-ink));
-  color: var(--c-accent-ink);
-}
-
-.action--secondary {
-  border-color: var(--c-rule-strong);
-}
-
-.action--secondary:hover {
-  border-color: var(--c-accent);
-  color: var(--c-accent);
-}
-
+.link-row a,
 .text-link {
   color: var(--c-accent);
   text-decoration-color: currentColor;
 }
 
 .document-page {
-  padding-block-start: clamp(2.5rem, 1.3rem + 5vw, 6rem);
+  padding-block-start: clamp(2rem, 1rem + 4vw, 4.5rem);
 }
 
 .document-intro {
-  padding-block-end: var(--s-6);
-  border-block-end: var(--hairline) solid var(--c-rule-strong);
+  padding-block-end: var(--s-5);
+  border-block-end: var(--hairline) solid var(--c-rule);
 }
 
 .document-intro h1 {
   font-family: var(--font-serif);
-  font-size: clamp(3rem, 1.9rem + 4vw, 5rem);
+  font-size: clamp(2.25rem, 1.55rem + 2vw, 3.5rem);
 }
 
-.document-intro .prose,
-.document-intro .action-row {
-  margin-block-start: var(--s-4);
+.document-intro p,
+.document-intro .link-row {
+  margin-block-start: var(--s-3);
 }
 
 /* --------------------------------------------------------------- motion */

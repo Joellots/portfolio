@@ -7,22 +7,14 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="shell footer__inner">
     <p>© {year} {person.displayName}</p>
-    <p>Built with Astro. No trackers, no analytics.</p>
   </div>
 </footer>
 
 <style>
   .footer {
-    margin-block-start: var(--s-section);
+    margin-block-start: var(--s-5);
     padding-block: var(--s-6) var(--s-7);
     border-block-start: var(--hairline) solid var(--c-rule);
-  }
-
-  .footer__inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--s-2) var(--s-5);
   }
 
   .footer p {

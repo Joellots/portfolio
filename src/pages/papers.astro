@@ -37,10 +37,6 @@ const jsonLd = {
   <div class="shell document-page">
     <header class="document-intro">
       <h1>Papers</h1>
-      <p class="prose">
-        My research on explainable machine learning, encrypted network traffic, and memory
-        forensics.
-      </p>
     </header>
 
     <ol class="paper-list" role="list">
@@ -48,28 +44,17 @@ const jsonLd = {
         publications.map((paper) => (
           <li>
             <article id={paper.id} class="paper" aria-labelledby={`${paper.id}-title`}>
-              <div class="paper__meta">
-                <p>{paper.citation}</p>
-                <p>{paper.status}</p>
-              </div>
-              <div class="paper__body">
-                <h2 id={`${paper.id}-title`}>{paper.title}</h2>
-                <p class="paper__authors">{paper.authors}</p>
-                <p class="paper__summary">{paper.summary}</p>
-                <div class="action-row">
-                  <a
-                    class="action action--secondary"
-                    href={url(paper.pdf)}
-                    aria-label={`Read PDF for ${paper.title}`}
-                  >
-                    Read PDF
-                  </a>
-                  {paper.doi && (
-                    <a class="text-link" href={paper.doi}>
-                      Publisher version
-                    </a>
-                  )}
-                </div>
+              <h2 id={`${paper.id}-title`}>{paper.title}</h2>
+              <p class="paper__meta">{paper.authors}</p>
+              <p class="paper__meta">
+                {paper.citation} · {paper.status}
+              </p>
+              <p class="paper__summary">{paper.summary}</p>
+              <div class="link-row paper__links">
+                <a href={url(paper.pdf)} aria-label={`Read PDF for ${paper.title}`}>
+                  PDF
+                </a>
+                {paper.doi && <a href={paper.doi}>DOI</a>}
               </div>
             </article>
           </li>
@@ -81,58 +66,28 @@ const jsonLd = {
 
 <style>
   .paper {
-    display: grid;
-    gap: var(--s-3);
-    padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    padding-block: var(--s-5);
     border-block-end: var(--hairline) solid var(--c-rule);
   }
 
-  .paper__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-1) var(--s-4);
-    font-size: var(--t-small);
-    color: var(--c-ink-muted);
-  }
-
-  .paper__meta p:first-child {
-    color: var(--c-accent);
-    font-weight: 600;
-  }
-
   .paper h2 {
-    max-inline-size: 37ch;
-    font-family: var(--font-serif);
-    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.15rem);
+    max-inline-size: 64ch;
+    margin-block-end: var(--s-2);
+    font-size: var(--t-h3);
     text-wrap: pretty;
   }
 
-  .paper__authors {
-    margin-block-start: var(--s-2);
+  .paper__meta {
     font-size: var(--t-small);
     color: var(--c-ink-muted);
   }
 
   .paper__summary {
-    max-inline-size: var(--w-text);
+    max-inline-size: 43rem;
     margin-block-start: var(--s-3);
-    color: var(--c-ink-muted);
   }
 
-  .paper .action-row {
-    margin-block-start: var(--s-4);
-  }
-
-  @media (min-width: 48rem) {
-    .paper {
-      grid-template-columns: 10rem minmax(0, 1fr);
-      gap: var(--s-7);
-    }
-
-    .paper__meta {
-      flex-direction: column;
-      align-self: start;
-      padding-block-start: var(--s-1);
-    }
+  .paper__links {
+    margin-block-start: var(--s-2);
   }
 </style>
