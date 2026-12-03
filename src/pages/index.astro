@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Accordion from '../components/Accordion.astro';
+import IconLink from '../components/IconLink.astro';
 import {
   about,
   cv,
@@ -67,11 +68,11 @@ const jsonLd = {
         {about.map((paragraph) => <p>{paragraph}</p>)}
       </div>
       <ul class="link-row intro__links" role="list">
-        <li><a href={url(cv.pdf)}>CV (PDF)</a></li>
+        <li><IconLink href={url(cv.pdf)} label="CV (PDF)" icon="document" /></li>
         {
           profiles.map((link) => (
             <li>
-              <a href={link.href}>{link.label}</a>
+              <IconLink href={link.href} label={link.label} icon={link.id} />
             </li>
           ))
         }
@@ -168,7 +169,11 @@ const jsonLd = {
             .filter((link) => !profiles.includes(link))
             .map((link) => (
               <li>
-                <a href={link.href}>{link.id === 'email' ? person.email : link.label}</a>
+                <IconLink
+                  href={link.href}
+                  label={link.id === 'email' ? person.email : link.label}
+                  icon={link.id}
+                />
               </li>
             ))
         }
@@ -218,7 +223,6 @@ const jsonLd = {
 
   .intro__links {
     grid-area: links;
-    font-size: var(--t-small);
   }
 
   .intro__portrait {

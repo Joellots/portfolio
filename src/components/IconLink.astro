@@ -1,0 +1,121 @@
+---
+import type { Link } from '../data/site';
+import { url } from '../lib/url';
+
+interface Props {
+  href: string;
+  label: string;
+  icon: Link['id'] | 'document';
+}
+
+const { href, label, icon } = Astro.props;
+
+const logos = {
+  github: '/icons/github.svg',
+  linkedin: '/icons/linkedin.png',
+  orcid: '/icons/orcid.svg',
+  scholar: '/icons/scholar.webp',
+  telegram: '/icons/telegram.svg',
+} as const;
+---
+
+<a class="icon-link" href={href}>
+  {
+    icon === 'document' || icon === 'email' ? (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        {icon === 'document' ? (
+          <path d="M7 3.5h7l4 4v13H6v-17h1Zm6.5 0V8H18M9 12h6m-6 4h6" />
+        ) : (
+          <>
+            <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+            <path d="m3.5 7 8.5 6 8.5-6" />
+          </>
+        )}
+      </svg>
+    ) : (
+      <img
+        class:list={[icon === 'github' && 'github--light']}
+        src={url(logos[icon])}
+        alt=""
+        aria-hidden="true"
+        width="22"
+        height="22"
+        loading="eager"
+      />
+    )
+  }
+  {
+    icon === 'github' && (
+      <img
+        class="github--dark"
+        src={url('/icons/github-white.svg')}
+        alt=""
+        aria-hidden="true"
+        width="22"
+        height="22"
+        loading="eager"
+      />
+    )
+  }
+  <span>{label}</span>
+</a>
+
+<style>
+  .icon-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-block-size: 2.75rem;
+    padding: var(--s-2) 0.65rem;
+    border: var(--hairline) solid var(--c-rule);
+    border-radius: 0.4rem;
+    color: var(--c-ink);
+    font-size: var(--t-small);
+    font-weight: 520;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .icon-link:hover {
+    background-color: var(--c-raised);
+    border-color: var(--c-rule-strong);
+    color: var(--c-ink);
+  }
+
+  .icon-link img,
+  .icon-link svg {
+    flex: none;
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+  }
+
+  .icon-link img {
+    object-fit: contain;
+  }
+
+  .icon-link svg {
+    color: var(--c-ink-muted);
+  }
+
+  .icon-link span {
+    overflow-wrap: anywhere;
+  }
+
+  .github--dark,
+  :global([data-theme='dark']) .github--light {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .github--dark {
+    display: block;
+  }
+</style>

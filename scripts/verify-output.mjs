@@ -57,7 +57,8 @@ for (const file of pages) {
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
     const alt = /\balt="([^"]*)"/.exec(tag);
     if (!alt) fail(page, `<img> without alt attribute: ${tag.slice(0, 90)}`);
-    else if (alt[1].trim() === '') warn(page, `empty alt (decorative?): ${tag.slice(0, 90)}`);
+    else if (alt[1].trim() === '' && !/\baria-hidden="true"/.test(tag))
+      warn(page, `empty alt (decorative?): ${tag.slice(0, 90)}`);
     if (!/\bwidth="\d+"/.test(tag)) fail(page, `<img> without width: ${tag.slice(0, 90)}`);
     if (!/\bheight="\d+"/.test(tag)) fail(page, `<img> without height: ${tag.slice(0, 90)}`);
     if (!/\bloading="/.test(tag) && !/\bfetchpriority="high"/.test(tag))
