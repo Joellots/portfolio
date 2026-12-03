@@ -1,20 +1,26 @@
 ---
-import { person, sections } from '../data/site';
-import { url } from '../lib/url';
+import { navigation, person } from '../data/site';
+import { isCurrent, url } from '../lib/url';
 import ThemeToggle from './ThemeToggle.astro';
 ---
 
 <header class="masthead">
   <div class="shell masthead__inner">
-    <a class="brand" href={url('/')}>{person.shortName}</a>
+    <a class="brand" href={url('/')}>{person.displayName}</a>
 
-    <nav class="nav" aria-label="Sections">
+    <nav class="nav" aria-label="Main navigation">
       <ul class="nav__list" role="list">
         {
-          sections.map((section) => (
-            <li class:list={[!section.compact && 'nav__item--wide']}>
-              <a class="nav__link" href={`#${section.id}`} data-nav-link={section.id}>
-                {section.label}
+          navigation.map(({ path, label }) => (
+            <li>
+              <a
+                class="nav__link"
+                href={url(path)}
+                aria-current={
+                  !path.includes('#') && isCurrent(path, Astro.url.pathname) ? 'page' : undefined
+                }
+              >
+                {label}
               </a>
             </li>
           ))
@@ -31,141 +37,63 @@ import ThemeToggle from './ThemeToggle.astro';
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--c-bg) 90%, transparent);
-    backdrop-filter: blur(12px);
-  }
-
-  @supports not (backdrop-filter: blur(12px)) {
-    .masthead {
-      background: var(--c-bg);
-    }
+    background: var(--c-bg);
+    border-block-end: var(--hairline) solid var(--c-rule);
   }
 
   .masthead__inner {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
     align-items: center;
-    gap: var(--s-4);
-    min-block-size: 3.5rem;
+    gap: var(--s-5);
+    min-block-size: 4rem;
   }
 
-  /* Wordmark only. The tile monogram lives in the favicon. */
   .brand {
-    flex: none;
-    font-size: 1.0625rem;
-    font-weight: 600;
+    justify-self: start;
+    font-weight: 650;
     letter-spacing: -0.02em;
     color: var(--c-ink);
     text-decoration: none;
   }
 
-  .brand:hover {
-    color: var(--c-accent);
-  }
-
-  /* Scrolls within itself on narrow viewports rather than widening the page. */
-  .nav {
-    flex: 1;
-    min-inline-size: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  .nav::-webkit-scrollbar {
-    display: none;
-  }
-
   .nav__list {
     display: flex;
-    justify-content: flex-end;
-    gap: clamp(0.125rem, 1vw, 0.375rem);
-    margin: 0;
-  }
-
-  /* Keep intrinsic width so the strip scrolls instead of squeezing the
-     links into overlapping tap targets. */
-  .nav__list > li {
-    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 clamp(0.625rem, 2vw, 1.5rem);
   }
 
   .nav__link {
-    display: inline-block;
-    padding: 0.7rem var(--s-2);
+    display: inline-flex;
+    min-block-size: 2.75rem;
+    align-items: center;
     font-size: var(--t-small);
-    line-height: 1.4;
-    color: var(--c-ink-faint);
+    color: var(--c-ink-muted);
     text-decoration: none;
-    white-space: nowrap;
-    border-radius: var(--radius);
   }
 
-  .nav__link:hover {
-    color: var(--c-ink);
-  }
-
-  .nav__link[aria-current='true'] {
-    color: var(--c-ink);
-  }
-
-  /*
-   * Seven destinations crowd a phone. Interests and Skills drop out below
-   * 46rem, leaving About, Projects, Experience, Publications and Contact;
-   * both sections are still reachable by scrolling.
-   */
-  @media (max-width: 46rem) {
-    .nav__item--wide {
-      display: none;
-    }
+  .nav__link:hover,
+  .nav__link[aria-current='page'] {
+    color: var(--c-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
   }
 
   @media (max-width: 40rem) {
+    .masthead__inner {
+      grid-template-columns: 1fr auto;
+      gap: 0 var(--s-3);
+    }
+
+    .nav {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      border-block-start: var(--hairline) solid var(--c-rule);
+    }
+
     .nav__list {
-      justify-content: flex-start;
-      padding-inline-start: var(--s-2);
+      justify-content: space-between;
     }
   }
 </style>
-
-<script>
-  // Marks the section currently in view. No animation, just state.
-  const links = new Map<string, HTMLAnchorElement>();
-  for (const el of document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')) {
-    const id = el.dataset.navLink;
-    if (id) links.set(id, el);
-  }
-
-  const targets = [...links.keys()]
-    .map((id) => document.getElementById(id))
-    .filter((el): el is HTMLElement => el !== null);
-
-  if (targets.length > 0 && 'IntersectionObserver' in window) {
-    const visible = new Set<string>();
-
-    const paint = () => {
-      let current: string | null = null;
-      for (const [id] of links) {
-        if (visible.has(id)) {
-          current = id;
-          break;
-        }
-      }
-      for (const [id, link] of links) {
-        if (id === current) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      }
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        }
-        paint();
-      },
-      { rootMargin: '-20% 0px -70% 0px' }
-    );
-
-    for (const target of targets) observer.observe(target);
-  }
-</script>

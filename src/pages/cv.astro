@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { cv, education, person } from '../data/site';
+import { url } from '../lib/url';
+---
+
+<BaseLayout
+  title={`Curriculum Vitae · ${person.displayName}`}
+  description="View or download Joel Chidike Okore’s curriculum vitae, covering research, education, teaching and security engineering experience."
+  path="/cv/"
+>
+  <div class="shell document-page">
+    <header class="document-intro">
+      <h1>Curriculum Vitae</h1>
+      <p class="prose">{person.fullName} · {person.title}</p>
+      <div class="action-row">
+        <a class="action action--primary" href={url(cv.pdf)} download>Download CV (PDF)</a>
+        <a class="action action--secondary" href={url(cv.pdf)}>View PDF</a>
+      </div>
+      <p class="cv__date">Updated <time datetime={cv.updated}>{cv.updatedLabel}</time></p>
+    </header>
+
+    <section class="cv__education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <ul role="list">
+        {
+          education.map((study) => (
+            <li>
+              <p class="cv__period">{study.period}</p>
+              <div>
+                <h3>{study.degree}</h3>
+                <p>{study.org}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .cv__date {
+    margin-block-start: var(--s-3);
+    font-size: var(--t-small);
+    color: var(--c-ink-muted);
+  }
+
+  .cv__education {
+    padding-block-start: var(--s-7);
+  }
+
+  .cv__education h2 {
+    margin-block-end: var(--s-3);
+  }
+
+  .cv__education li {
+    display: grid;
+    gap: var(--s-2) var(--s-5);
+    padding-block: var(--s-4);
+    border-block-end: var(--hairline) solid var(--c-rule);
+  }
+
+  .cv__education h3 {
+    margin-block-end: var(--s-1);
+  }
+
+  .cv__education p {
+    color: var(--c-ink-muted);
+  }
+
+  .cv__education .cv__period {
+    font-size: var(--t-small);
+  }
+
+  @media (min-width: 42rem) {
+    .cv__education li {
+      grid-template-columns: 10rem minmax(0, 1fr);
+    }
+
+    .cv__period {
+      padding-block-start: var(--s-1);
+    }
+  }
+</style>

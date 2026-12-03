@@ -30,15 +30,14 @@ export interface Study {
 }
 
 export interface Publication {
+  readonly id: string;
   readonly title: string;
   readonly authors: string;
-  readonly venue: string;
-  readonly year: string;
-  readonly doi: string;
-  /** One plain sentence a non-specialist can follow. */
-  readonly plain: string;
-  /** Detail for the disclosure panel. */
-  readonly details: readonly string[];
+  readonly citation: string;
+  readonly status: 'Published' | 'Accepted and presented' | 'Manuscript under review';
+  readonly pdf: string;
+  readonly doi?: string;
+  readonly summary: string;
 }
 
 export interface SkillGroup {
@@ -51,32 +50,20 @@ export interface SkillGroup {
 /* --------------------------------------------------------------- identity */
 
 export const person = {
-  fullName: 'Okore Joel Chidike',
+  fullName: 'Joel Chidike Okore',
   /** The name used in visible copy, titles and social metadata. */
   displayName: 'Joel Okore',
-  /** Header brand and conversational references. */
-  shortName: 'Joel',
   title: 'Security Engineer & Researcher',
   email: 'okorejoel2017@gmail.com',
   metaDescription:
     'Joel Okore builds and studies security systems that use machine learning, with a focus on network traffic, explainability and the graph theory behind both.',
 } as const;
 
-/** Hero greeting, shown above the tagline. */
-export const greeting = 'Hi, I’m Joel';
-
-/**
- * What I actually work on, drawn from the summary and skills sections of the
- * CV. Shown under the greeting in place of a paragraph.
- */
-export const keywords: readonly string[] = [
-  'Cybersecurity',
-  'AI/ML',
-  'Network security',
-  'Anomaly detection',
-  'Graph-based methods',
-  'Security automation',
-];
+export const cv = {
+  pdf: '/documents/joel-okore-cv.pdf',
+  updated: '2026-11',
+  updatedLabel: 'November 2026',
+} as const;
 
 /** Supplied short biography. Used verbatim. */
 export const about: readonly string[] = [
@@ -151,20 +138,36 @@ export const experience: readonly Role[] = [
 
 export const publications: readonly Publication[] = [
   {
+    id: 'explainable-ml-encrypted-traffic',
     title:
       'Explainable Machine Learning for Effective Malware Detection in Encrypted Network Traffic',
     authors: 'Joel C. Okore, Isaac Womoakor, Igor V. Kotenko',
-    venue: 'IEEE USBEREIT',
-    year: '2026',
+    citation: 'IEEE USBEREIT 2026',
+    status: 'Published',
+    pdf: '/documents/papers/explainable-ml-encrypted-traffic.pdf',
     doi: 'https://doi.org/10.1109/USBEREIT70063.2026.11580625',
-    plain:
-      'An explainable ML framework for detecting malicious encrypted traffic from flow-level metadata alone, and what feature selection costs and buys in the trade-off between detection performance and interpretability.',
-    details: [
-      'A two-tier explainability pipeline. Tier 1 is fast and always on, suited to real-time SOC triage: Explainable Boosting Machine term contributions and XGBoost feature contributions, read straight out of the model rather than approximated after the fact. Tier 2 is a high-fidelity, on-demand module using SHAP and LIME for forensic investigation.',
-      'Models were trained on the Composed Encrypted Malicious Traffic Dataset, which integrates five public sources, using metadata-derived flow statistics and temporal patterns. Nothing is decrypted.',
-      'Feature selection compared ANOVA statistical filtering against SHAP importance ranking on tree-based models. Random Forest, XGBoost and the glass-box EBM all reached F1 of at least 0.9989, so on this data interpretability cost nothing in detection performance.',
-      'EBM was the fastest explainer at 3.5 ms p50 and 285 explanations per second, roughly 3.7× faster than SHAP and 1.8× faster than LIME. A nine-feature consensus subset preserved detection performance while improving explanation consistency.',
-    ],
+    summary:
+      'This paper compares feature selection and explainability methods for detecting malicious activity from encrypted traffic metadata. A nine-feature subset preserved detection performance on the benchmark and improved the consistency of explanations.',
+  },
+  {
+    id: 'automated-memory-forensics',
+    title: 'Automated Memory Forensics for Malware Detection and Incident Response',
+    authors: 'Joel C. Okore, Andrei Petrovski, Igor V. Kotenko',
+    citation: 'IEEE SIBIRCON 2026',
+    status: 'Accepted and presented',
+    pdf: '/documents/papers/automated-memory-forensics.pdf',
+    summary:
+      'An event-driven workflow connects endpoint alerts, memory acquisition, forensic analysis and incident response. The paper evaluates how the stages work together in an isolated case study and examines whether the classifier transfers across hosts.',
+  },
+  {
+    id: 'trust-aware-detection-response',
+    title: 'Trust-Aware Detection and Response Framework for Encrypted Malicious Network Traffic',
+    authors: 'Joel Chidike Okore, Isaac Womoakor, Andrei Petrovski, Igor Kotenko',
+    citation: '2026',
+    status: 'Manuscript under review',
+    pdf: '/documents/papers/trust-aware-detection-response.pdf',
+    summary:
+      'A framework combines explanations for encrypted traffic detections with corroborating evidence to determine whether a response can proceed automatically or should go to an analyst for review.',
   },
 ];
 
@@ -226,17 +229,10 @@ export const education: readonly Study[] = [
 
 /* ------------------------------------------------------------ navigation */
 
-export const sections: readonly {
-  readonly id: string;
-  readonly label: string;
-  /** Shown on narrow viewports; the rest are desktop-only. */
-  readonly compact?: boolean;
-}[] = [
-  { id: 'about', label: 'About', compact: true },
-  { id: 'interests', label: 'Interests' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects', compact: true },
-  { id: 'experience', label: 'Experience', compact: true },
-  { id: 'publications', label: 'Publications', compact: true },
-  { id: 'contact', label: 'Contact', compact: true },
-];
+export const navigation = [
+  { path: '/#about', label: 'About' },
+  { path: '/#projects', label: 'Projects' },
+  { path: '/papers/', label: 'Papers' },
+  { path: '/cv/', label: 'CV' },
+  { path: '/#contact', label: 'Contact' },
+] as const;
