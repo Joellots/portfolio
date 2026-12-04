@@ -130,20 +130,30 @@ const jsonLd = {
     </section>
 
     <section id="experience" class="section" aria-labelledby="experience-title">
-      <h2 id="experience-title">Experience</h2>
-      <ul class="entries" role="list">
+      <div class="experience__heading">
+        <h2 id="experience-title">Experience</h2>
+        <a class="text-link" href={url('/cv/')}>View CV</a>
+      </div>
+
+      <div class="experience__groups">
         {
-          experience.map((role) => (
-            <li>
-              <h3>{role.title}</h3>
-              <p class="entry-meta">
-                {role.org} · {role.period}
-              </p>
-              <p class="entry__summary">{role.summary}</p>
-            </li>
+          experience.map((group) => (
+            <div class="experience__group">
+              <h3>{group.title}</h3>
+              <ul class="experience__roles" role="list">
+                {group.roles.map((role) => (
+                  <li class="experience__role">
+                    <h4 class="entry-title">{role.title}</h4>
+                    <p class="experience__org">{role.org}</p>
+                    <p class="entry-meta">{role.period}</p>
+                    <p class="entry__summary">{role.summary}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))
         }
-      </ul>
+      </div>
 
       <div id="skills" class="section__link">
         <Accordion label="Technical skills" headingLevel={3}>
@@ -304,6 +314,64 @@ const jsonLd = {
 
   .section__link {
     margin-block-start: var(--s-4);
+  }
+
+  .experience__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-4);
+    margin-block-end: var(--s-5);
+  }
+
+  .experience__heading h2 {
+    margin-block-end: 0;
+  }
+
+  .experience__heading a {
+    font-size: var(--t-small);
+  }
+
+  .experience__groups {
+    display: grid;
+    gap: var(--s-6) var(--s-7);
+  }
+
+  .experience__group h3 {
+    padding-block-end: var(--s-2);
+    border-block-end: var(--hairline) solid var(--c-rule-strong);
+    color: var(--c-accent);
+    font-family: var(--font-sans);
+    font-size: var(--t-small);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-wrap: pretty;
+  }
+
+  .experience__role {
+    padding-block: var(--s-4);
+  }
+
+  .experience__role + .experience__role {
+    border-block-start: var(--hairline) solid var(--c-rule);
+  }
+
+  .experience__org {
+    margin-block-start: var(--s-1);
+    color: var(--c-ink-muted);
+    font-size: var(--t-small);
+    font-weight: 560;
+  }
+
+  .experience__role .entry__summary {
+    margin-block-start: var(--s-2);
+  }
+
+  @media (min-width: 48rem) {
+    .experience__groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .skills div + div {

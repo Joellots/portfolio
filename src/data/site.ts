@@ -96,40 +96,72 @@ export const interests: readonly string[] = [
 
 /* ------------------------------------------------------------- experience */
 
-export const experience: readonly Role[] = [
+export const experience: readonly { title: string; roles: readonly Role[] }[] = [
   {
-    org: 'Innopolis University',
-    title: 'Teaching Assistant',
-    period: 'Jan 2026 – Present',
-    summary:
-      'Lead practical and laboratory sessions in cybersecurity, network engineering, and digital forensics.',
+    title: 'Research and teaching',
+    roles: [
+      {
+        org: 'Innopolis University',
+        title: 'Teaching Assistant',
+        period: 'Jan 2026 – Present',
+        summary:
+          'Lead cybersecurity, networking, and digital forensics labs for undergraduate and master’s students. Develop course materials and reproducible lab environments.',
+      },
+      {
+        org: 'Laboratory of Combinatorial and Geometric Structures, MIPT',
+        title: 'MSc Thesis Research',
+        period: 'Sep 2025 – Present',
+        summary:
+          'Evaluate how well Bayesian models recover network structure when fitted with more communities than are present.',
+      },
+      {
+        org: 'Laboratory of Information Security, Innopolis University',
+        title: 'Cybersecurity Research',
+        period: 'Jan – Oct 2026',
+        summary:
+          'Developed explainable machine learning for encrypted traffic detection and evaluated an automated memory forensics workflow for incident response.',
+      },
+      {
+        org: 'Laboratory of the Faculty of Control and Automation, KNRTU',
+        title: 'Machine Learning Research Intern',
+        period: 'Jan – Apr 2024',
+        summary:
+          'Developed and evaluated models for binary and multiclass network intrusion detection on the KDD Cup ’99 dataset.',
+      },
+    ],
   },
   {
-    org: 'Afrimoll',
-    title: 'Application Security and DevSecOps Contributor',
-    period: 'Mar – Jun 2026',
-    summary:
-      'Integrated application and container security checks into the deployment pipeline and reviewed findings for remediation.',
-  },
-  {
-    org: 'Innopolis University',
-    title: 'DevOps Engineer Intern',
-    period: 'May – Sep 2025',
-    summary:
-      'Developed GitOps workflows for Kubernetes with Argo CD and Kustomize and added monitoring with Prometheus and Grafana.',
-  },
-  {
-    org: 'CFSS Cyber Forensic Security Solutions',
-    title: 'Penetration Tester Intern',
-    period: 'Mar – May 2024',
-    summary: 'Assessed web and API security and documented findings and remediation guidance.',
-  },
-  {
-    org: 'Laboratory of the Faculty of Control and Automation, KNRTU',
-    title: 'Machine Learning Research Intern',
-    period: 'Jan – Apr 2024',
-    summary:
-      'Anomaly detection models on the KDD Cup ’99 dataset, benchmarked against Zeek, Snort and Suricata.',
+    title: 'Professional experience',
+    roles: [
+      {
+        org: 'Afrimoll',
+        title: 'Application Security and DevSecOps Contributor',
+        period: 'Mar – Jun 2026',
+        summary:
+          'Built a Jenkins deployment pipeline with static analysis, secret detection, and dependency and container scanning. Reviewed findings and recommended fixes.',
+      },
+      {
+        org: 'Virtually Testing Foundation',
+        title: 'Cybersecurity Associate',
+        period: 'Nov – Dec 2025',
+        summary:
+          'Analyzed incident response and infrastructure resilience scenarios, focusing on network defense, access control, and vulnerability mitigation.',
+      },
+      {
+        org: 'Innopolis University',
+        title: 'DevOps Engineer Intern',
+        period: 'May – Sep 2025',
+        summary:
+          'Developed GitOps workflows with Argo CD and Kustomize, automated Jenkins agent scaling on Kubernetes, and added Prometheus and Grafana monitoring.',
+      },
+      {
+        org: 'CFSS Cyber Forensic Security Solutions',
+        title: 'Penetration Tester Intern',
+        period: 'Mar – May 2024',
+        summary:
+          'Assessed web applications and APIs, documented security findings, and recommended fixes.',
+      },
+    ],
   },
 ];
 
