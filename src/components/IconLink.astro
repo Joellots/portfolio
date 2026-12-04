@@ -5,10 +5,11 @@ import { url } from '../lib/url';
 interface Props {
   href: string;
   label: string;
+  ariaLabel?: string;
   icon: Link['id'] | 'document';
 }
 
-const { href, label, icon } = Astro.props;
+const { href, label, ariaLabel, icon } = Astro.props;
 
 const logos = {
   github: '/icons/github.svg',
@@ -19,7 +20,7 @@ const logos = {
 } as const;
 ---
 
-<a class="icon-link" href={href}>
+<a class="icon-link" href={href} aria-label={ariaLabel}>
   {
     icon === 'document' || icon === 'email' ? (
       <svg

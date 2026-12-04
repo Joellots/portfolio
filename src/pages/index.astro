@@ -102,25 +102,38 @@ const jsonLd = {
 
     <section id="projects" class="section" aria-labelledby="projects-title">
       <h2 id="projects-title">Selected projects</h2>
-      <ul class="entries" role="list">
+      <ul class="project-grid" role="list">
         {
           projects.map(({ data: project }) => (
-            <li>
-              <h3>{project.title}</h3>
-              <p class="entry-meta">{project.period}</p>
-              <p class="entry__summary">{project.purpose}</p>
-              <p class="entry__summary">{project.contribution}</p>
-              {project.outcome && <p class="entry__summary">{project.outcome}</p>}
-              {project.note && <p class="entry-meta">{project.note}</p>}
+            <li class="project-card">
+              <header class="project-card__heading">
+                <h3>{project.title}</h3>
+                <p class="entry-meta project-card__date">{project.period}</p>
+              </header>
+              <div class="project-card__body">
+                <p>{project.purpose}</p>
+                <p class="project-card__contribution">{project.contribution}</p>
+                {project.outcome && <p>{project.outcome}</p>}
+                {project.note && <p class="entry-meta">{project.note}</p>}
+              </div>
               {project.repo && (
-                <p class="entry__link">
-                  <a
-                    class="text-link"
-                    href={project.repo}
-                    aria-label={`Source code for ${project.title}`}
-                  >
-                    Source code
-                  </a>
+                <p class="project-card__link">
+                  {new URL(project.repo).hostname === 'github.com' ? (
+                    <IconLink
+                      href={project.repo}
+                      label="Source code"
+                      ariaLabel={`Source code for ${project.title}`}
+                      icon="github"
+                    />
+                  ) : (
+                    <a
+                      class="text-link"
+                      href={project.repo}
+                      aria-label={`Source code for ${project.title}`}
+                    >
+                      Source code
+                    </a>
+                  )}
                 </p>
               )}
             </li>
@@ -295,14 +308,49 @@ const jsonLd = {
     margin-block-start: var(--s-1);
   }
 
-  .entry__summary {
-    max-inline-size: 43rem;
-    margin-block-start: var(--s-1);
+  .project-grid {
+    display: grid;
+    gap: var(--s-4);
   }
 
-  .entry__link {
+  .project-card,
+  .experience-timeline__entry {
+    padding: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+    border: var(--hairline) solid var(--c-rule);
+    border-radius: 0.65rem;
+    background-color: color-mix(in srgb, var(--c-raised) 52%, var(--c-bg));
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+
+  .project-card__heading {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-1);
+  }
+
+  .project-card__body p + p {
     margin-block-start: var(--s-2);
-    font-size: var(--t-small);
+  }
+
+  .project-card__contribution {
+    color: var(--c-ink-muted);
+  }
+
+  .project-card__link {
+    align-self: start;
+    margin-block-start: auto;
+    padding-block-start: var(--s-2);
+  }
+
+  @media (min-width: 44rem) {
+    .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .section__link {
@@ -321,10 +369,6 @@ const jsonLd = {
 
   .experience-timeline__entry {
     position: relative;
-    padding: clamp(1rem, 0.75rem + 1vw, 1.5rem);
-    border: var(--hairline) solid var(--c-rule);
-    border-radius: 0.65rem;
-    background-color: color-mix(in srgb, var(--c-raised) 52%, var(--c-bg));
   }
 
   .experience-timeline__entry::before,
@@ -373,6 +417,7 @@ const jsonLd = {
     font-weight: 550;
   }
 
+  .project-card__date,
   .experience-timeline__date {
     padding: 0.2rem 0.65rem;
     border-radius: 1rem;
