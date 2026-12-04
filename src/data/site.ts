@@ -172,33 +172,56 @@ export const publications: readonly Publication[] = [
 
 /* ----------------------------------------------------------------- skills */
 
-/*
- * Grouped as in the SKILLS section of the CV. "Research Areas & Methods" is
- * deliberately not repeated here — those already appear under interests.
- */
 export const skills: readonly SkillGroup[] = [
   {
-    name: 'Programming languages',
-    items: ['Python', 'Bash', 'C / C++', 'JavaScript', 'SQL'],
+    name: 'Programming',
+    items: ['Python', 'Bash', 'C/C++', 'JavaScript', 'SQL'],
   },
   {
-    name: 'Machine learning & data science',
-    items: ['PyTorch', 'Scikit-learn', 'Pandas', 'NumPy', 'Matplotlib', 'SHAP', 'LIME'],
+    name: 'Machine Learning and XAI',
+    items: ['PyTorch', 'Scikit-learn', 'PyTorch Geometric', 'EBMs', 'SHAP', 'LIME'],
   },
   {
-    name: 'Cybersecurity & systems',
+    name: 'Statistical Methods',
+    items: ['Bayesian inference', 'Gibbs sampling', 'Monte Carlo simulation', 'bootstrapping'],
+  },
+  {
+    name: 'Data and Graph Analysis',
+    items: ['NumPy', 'Pandas', 'Matplotlib', 'NetworkX', 'Gensim'],
+  },
+  {
+    name: 'Security and Forensics',
     items: [
-      'Network security',
-      'Malware analysis',
-      'Intrusion detection',
-      'Reverse engineering',
-      'Distributed systems',
-      'Linux systems programming',
+      'NFStream',
+      'Volatility',
+      'Wazuh',
+      'TheHive',
+      'Cortex',
+      'MISP',
+      'Wireshark',
+      'Zeek',
+      'Snort',
+      'Suricata',
+      'Burp Suite',
+      'OWASP ZAP',
+      'ELK Stack',
     ],
   },
   {
-    name: 'Infrastructure & observability',
-    items: ['Docker', 'Kubernetes', 'Kafka', 'Git', 'CI/CD', 'Prometheus', 'Grafana', 'ELK Stack'],
+    name: 'Systems and MLOps',
+    items: [
+      'Linux',
+      'Git',
+      'Docker',
+      'Kubernetes',
+      'Kafka',
+      'ZenML',
+      'MLflow',
+      'Jenkins',
+      'ArgoCD',
+      'AWS',
+      'GCP',
+    ],
   },
 ];
 
