@@ -159,24 +159,23 @@ const jsonLd = {
           ))
         }
       </ol>
-    </section>
-
-    <section id="skills" class="section" aria-labelledby="skills-title">
-      <h2 id="skills-title">Technical skills</h2>
-      <ul class="skill-grid" role="list">
-        {
-          skills.map((group) => (
-            <li class="skill-card">
-              <h3>{group.name}</h3>
-              <ul class="skill-card__items" role="list">
-                {group.items.map((skill) => (
-                  <li>{skill}</li>
-                ))}
-              </ul>
-            </li>
-          ))
-        }
-      </ul>
+      <details id="skills" class="skills-disclosure">
+        <summary>
+          <h3>
+            Technical skills <span class="skills-disclosure__indicator" aria-hidden="true"></span>
+          </h3>
+        </summary>
+        <dl class="skills-disclosure__list">
+          {
+            skills.map((group) => (
+              <div>
+                <dt>{group.name}</dt>
+                <dd>{group.items.join(', ')}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </details>
     </section>
 
     <section id="contact" class="section" aria-labelledby="contact-title">
@@ -310,19 +309,22 @@ const jsonLd = {
     margin-block-start: var(--s-1);
   }
 
-  .project-grid,
-  .skill-grid {
+  .project-grid {
     display: grid;
     gap: var(--s-4);
   }
 
   .project-card,
   .experience-timeline__entry,
-  .skill-card {
-    padding: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+  .skills-disclosure {
     border: var(--hairline) solid var(--c-rule);
     border-radius: 0.65rem;
     background-color: color-mix(in srgb, var(--c-raised) 52%, var(--c-bg));
+  }
+
+  .project-card,
+  .experience-timeline__entry {
+    padding: clamp(1rem, 0.75rem + 1vw, 1.5rem);
   }
 
   .project-card {
@@ -352,8 +354,7 @@ const jsonLd = {
   }
 
   @media (min-width: 44rem) {
-    .project-grid,
-    .skill-grid {
+    .project-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
@@ -442,19 +443,79 @@ const jsonLd = {
     }
   }
 
-  .skill-card__items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2);
-    margin-block-start: var(--s-3);
+  .skills-disclosure {
+    --skills-inset: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+    margin-block-start: var(--s-4);
   }
 
-  .skill-card__items li {
-    padding: 0.3rem 0.65rem;
-    border-radius: 1rem;
+  .skills-disclosure summary {
+    padding: var(--s-3) var(--skills-inset);
+    border-radius: inherit;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .skills-disclosure summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .skills-disclosure summary:hover {
     background-color: var(--c-raised);
-    font-size: var(--t-small);
-    line-height: 1.4;
-    overflow-wrap: anywhere;
+  }
+
+  .skills-disclosure summary h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+
+  .skills-disclosure__indicator {
+    display: grid;
+    flex: none;
+    inline-size: 2rem;
+    block-size: 2rem;
+    place-items: center;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--c-accent) 9%, var(--c-bg));
+    color: var(--c-accent);
+  }
+
+  .skills-disclosure__indicator::before {
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    border-inline-end: 1.5px solid;
+    border-block-end: 1.5px solid;
+    content: '';
+    transform: translateY(-0.1rem) rotate(45deg);
+  }
+
+  .skills-disclosure[open] .skills-disclosure__indicator::before {
+    transform: translateY(0.1rem) rotate(225deg);
+  }
+
+  .skills-disclosure__list {
+    padding-inline: var(--skills-inset);
+  }
+
+  .skills-disclosure__list > div {
+    display: grid;
+    gap: var(--s-1) var(--s-4);
+    padding-block: var(--s-3);
+    border-block-start: var(--hairline) solid var(--c-rule);
+  }
+
+  .skills-disclosure__list dt {
+    font-weight: 580;
+  }
+
+  .skills-disclosure__list dd {
+    color: var(--c-ink-muted);
+  }
+
+  @media (min-width: 44rem) {
+    .skills-disclosure__list > div {
+      grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    }
   }
 </style>
