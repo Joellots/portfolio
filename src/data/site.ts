@@ -166,7 +166,7 @@ export const publications: readonly Publication[] = [
     status: 'Manuscript under review',
     pdf: '/documents/papers/trust-aware-detection-response.pdf',
     summary:
-      'A framework combines explanations for encrypted traffic detections with corroborating evidence to determine whether a response can proceed automatically or should go to an analyst for review.',
+      'The framework detects malicious encrypted traffic from network flow metadata and maps model explanations to MITRE ATT&CK techniques. It uses corroborating threat intelligence to guide which containment actions run automatically and which require analyst approval. The detector achieved a macro-F1 of 0.972 on a flow-level split and 0.790 when tested on held-out traffic captures.',
   },
 ];
 
