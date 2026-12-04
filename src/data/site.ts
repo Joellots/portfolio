@@ -140,7 +140,7 @@ export const publications: readonly Publication[] = [
     id: 'explainable-ml-encrypted-traffic',
     title:
       'Explainable Machine Learning for Effective Malware Detection in Encrypted Network Traffic',
-    authors: 'Joel C. Okore, Isaac Womoakor, Igor V. Kotenko',
+    authors: 'J. C. Okore, I. Womoakor, and I. V. Kotenko',
     citation: 'IEEE USBEREIT, 2026',
     status: 'Published',
     pdf: '/documents/papers/explainable-ml-encrypted-traffic.pdf',
@@ -151,7 +151,7 @@ export const publications: readonly Publication[] = [
   {
     id: 'automated-memory-forensics',
     title: 'Automated Memory Forensics for Malware Detection and Incident Response',
-    authors: 'Joel C. Okore, Andrei Petrovski, Igor V. Kotenko',
+    authors: 'J. C. Okore, A. Petrovski, and I. V. Kotenko',
     citation: 'IEEE SIBIRCON, 2026',
     status: 'Accepted and presented',
     pdf: '/documents/papers/automated-memory-forensics.pdf',
@@ -161,7 +161,7 @@ export const publications: readonly Publication[] = [
   {
     id: 'trust-aware-detection-response',
     title: 'Trust-Aware Detection and Response Framework for Encrypted Malicious Network Traffic',
-    authors: 'Joel Chidike Okore, Isaac Womoakor, Andrei Petrovski, Igor Kotenko',
+    authors: 'J. C. Okore, I. Womoakor, A. Petrovski, and I. V. Kotenko',
     citation: '2026',
     status: 'Manuscript under review',
     pdf: '/documents/papers/trust-aware-detection-response.pdf',

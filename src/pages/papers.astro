@@ -47,9 +47,8 @@ const jsonLd = {
               <h2 id={`${paper.id}-title`} class="entry-title">
                 {paper.title}
               </h2>
-              <p class="entry-meta">{paper.authors}</p>
               <p class="entry-meta">
-                <strong>{paper.citation}</strong> · {paper.status}
+                {paper.authors} · <strong>{paper.citation}</strong> · {paper.status}
               </p>
               <p class="paper__summary">{paper.summary}</p>
               <div class="link-row paper__links">
