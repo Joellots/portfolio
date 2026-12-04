@@ -131,20 +131,22 @@ const jsonLd = {
 
     <section id="experience" class="section" aria-labelledby="experience-title">
       <h2 id="experience-title">Experience</h2>
-      <ul class="experience-list" role="list">
+      <ol class="experience-timeline" role="list">
         {
           experience.map((role) => (
-            <li class="experience-list__entry">
-              <p class="entry-meta experience-list__date">{role.period}</p>
-              <div>
-                <h3>{role.title}</h3>
-                <p class="experience-list__org">{role.org}</p>
-                <p class="entry__summary">{role.summary}</p>
-              </div>
+            <li class="experience-timeline__entry">
+              <header class="experience-timeline__heading">
+                <div>
+                  <h3>{role.title}</h3>
+                  <p class="experience-timeline__org">{role.org}</p>
+                </div>
+                <p class="entry-meta experience-timeline__date">{role.period}</p>
+              </header>
+              <p class="experience-timeline__summary">{role.summary}</p>
             </li>
           ))
         }
-      </ul>
+      </ol>
 
       <div id="skills" class="section__link">
         <Accordion label="Technical skills" headingLevel={3}>
@@ -307,38 +309,86 @@ const jsonLd = {
     margin-block-start: var(--s-4);
   }
 
-  .experience-list__entry {
+  .experience-timeline {
+    --timeline-gutter: clamp(1.35rem, 4vw, 2.5rem);
+    --timeline-gap: var(--s-3);
+    --marker-inset: 1.65rem;
+    --marker-size: 0.625rem;
     display: grid;
-    gap: var(--s-1) var(--s-6);
-    padding-block: var(--s-4);
+    gap: var(--timeline-gap);
+    padding-inline-start: var(--timeline-gutter);
   }
 
-  .experience-list__entry:first-child {
-    padding-block-start: 0;
+  .experience-timeline__entry {
+    position: relative;
+    padding: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+    border: var(--hairline) solid var(--c-rule);
+    border-radius: 0.65rem;
+    background-color: color-mix(in srgb, var(--c-raised) 52%, var(--c-bg));
   }
 
-  .experience-list__entry + .experience-list__entry {
-    border-block-start: var(--hairline) solid var(--c-rule);
+  .experience-timeline__entry::before,
+  .experience-timeline__entry:not(:last-child)::after {
+    position: absolute;
+    inset-block-start: var(--marker-inset);
+    inset-inline-start: calc(var(--timeline-gutter) / -2);
+    content: '';
   }
 
-  .experience-list__org {
+  .experience-timeline__entry::before {
+    z-index: 1;
+    inline-size: var(--marker-size);
+    block-size: var(--marker-size);
+    margin-inline-start: calc(var(--marker-size) / -2);
+    border: 1.5px solid var(--c-accent);
+    border-radius: 50%;
+    background-color: var(--c-bg);
+  }
+
+  .experience-timeline__entry:not(:last-child)::after {
+    inset-block-end: calc(-1 * (var(--marker-inset) + var(--timeline-gap) + var(--hairline)));
+    inline-size: var(--hairline);
+    background-color: var(--c-rule-strong);
+  }
+
+  .experience-timeline__entry:first-child {
+    border-color: color-mix(in srgb, var(--c-accent) 22%, var(--c-rule));
+    background-color: color-mix(in srgb, var(--c-accent) 5%, var(--c-bg));
+  }
+
+  .experience-timeline__entry:first-child::before {
+    background-color: var(--c-accent);
+  }
+
+  .experience-timeline__heading {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-2) var(--s-5);
+  }
+
+  .experience-timeline__org {
     margin-block-start: var(--s-1);
     color: var(--c-ink-muted);
     font-size: var(--t-small);
-    font-weight: 540;
+    font-weight: 550;
   }
 
-  .experience-list__entry .entry__summary {
+  .experience-timeline__date {
+    padding: 0.2rem 0.65rem;
+    border-radius: 1rem;
+    background-color: var(--c-raised);
+    font-weight: 530;
+  }
+
+  .experience-timeline__summary {
+    max-inline-size: 66ch;
     margin-block-start: var(--s-2);
   }
 
   @media (min-width: 44rem) {
-    .experience-list__entry {
-      grid-template-columns: 9rem minmax(0, 1fr);
-    }
-
-    .experience-list__date {
-      padding-block-start: 0.15rem;
+    .experience-timeline__heading {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
     }
   }
 
