@@ -36,8 +36,8 @@ npm run dev          # http://localhost:4321/
 - `/cv/` lists education and links to the CV PDF.
 
 The homepage supports the anchors `#about`, `#interests`, `#publications`,
-`#projects`, `#experience`, `#skills`, and `#contact`. Technical skills use a
-native disclosure that works with the keyboard.
+`#projects`, `#experience`, `#skills`, and `#contact`. Technical skills are
+grouped in a responsive grid.
 
 ## Where to edit your information
 

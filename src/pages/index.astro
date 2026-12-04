@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Accordion from '../components/Accordion.astro';
 import IconLink from '../components/IconLink.astro';
 import {
   about,
@@ -160,21 +159,24 @@ const jsonLd = {
           ))
         }
       </ol>
+    </section>
 
-      <div id="skills" class="section__link">
-        <Accordion label="Technical skills" headingLevel={3}>
-          <dl class="skills">
-            {
-              skills.map((group) => (
-                <div>
-                  <dt>{group.name}</dt>
-                  <dd>{group.items.join(', ')}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </Accordion>
-      </div>
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical skills</h2>
+      <ul class="skill-grid" role="list">
+        {
+          skills.map((group) => (
+            <li class="skill-card">
+              <h3>{group.name}</h3>
+              <ul class="skill-card__items" role="list">
+                {group.items.map((skill) => (
+                  <li>{skill}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     <section id="contact" class="section" aria-labelledby="contact-title">
@@ -308,13 +310,15 @@ const jsonLd = {
     margin-block-start: var(--s-1);
   }
 
-  .project-grid {
+  .project-grid,
+  .skill-grid {
     display: grid;
     gap: var(--s-4);
   }
 
   .project-card,
-  .experience-timeline__entry {
+  .experience-timeline__entry,
+  .skill-card {
     padding: clamp(1rem, 0.75rem + 1vw, 1.5rem);
     border: var(--hairline) solid var(--c-rule);
     border-radius: 0.65rem;
@@ -348,7 +352,8 @@ const jsonLd = {
   }
 
   @media (min-width: 44rem) {
-    .project-grid {
+    .project-grid,
+    .skill-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
@@ -437,12 +442,19 @@ const jsonLd = {
     }
   }
 
-  .skills div + div {
+  .skill-card__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
     margin-block-start: var(--s-3);
   }
 
-  .skills dt {
-    color: var(--c-ink);
-    font-weight: 600;
+  .skill-card__items li {
+    padding: 0.3rem 0.65rem;
+    border-radius: 1rem;
+    background-color: var(--c-raised);
+    font-size: var(--t-small);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
   }
 </style>
